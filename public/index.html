@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="login-screen">
+            <div class="login-card">
+                <h1>💬 Real-time Chat</h1>
+                <div class="login-form">
+                    <input type="text" id="username-input" placeholder="Enter your username" maxlength="20">
+                    <input type="text" id="room-input" placeholder="Enter room name" maxlength="20">
+                    <button id="join-btn" class="btn btn-primary">Join Chat</button>
+                </div>
+                <div class="room-list">
+                    <h3>Active Rooms</h3>
+                    <div id="active-rooms"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chat-screen" class="chat-screen hidden">
+            <div class="chat-header">
+                <div class="room-info">
+                    <h2 id="room-name">Room</h2>
+                    <span id="user-count">0 users</span>
+                </div>
+                <div class="header-actions">
+                    <button id="leave-btn" class="btn btn-danger">Leave Room</button>
+                </div>
+            </div>
+
+            <div class="chat-main">
+                <div class="chat-messages" id="messages">
+                    <!-- Messages will be added here -->
+                </div>
+
+                <div class="chat-sidebar">
+                    <div class="users-section">
+                        <h3>Online Users</h3>
+                        <div id="users-list" class="users-list">
+                            <!-- Users will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="private-message-section">
+                        <h3>Private Message</h3>
+                        <select id="private-user-select">
+                            <option value="">Select user...</option>
+                        </select>
+                        <textarea id="private-message-input" placeholder="Type private message..."></textarea>
+                        <button id="send-private-btn" class="btn btn-secondary">Send Private</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <div class="input-container">
+                    <textarea id="message-input" placeholder="Type your message..." rows="3"></textarea>
+                    <button id="send-btn" class="btn btn-primary">Send</button>
+                </div>
+                <div id="typing-indicator" class="typing-indicator hidden">
+                    <span id="typing-text">Someone is typing...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
